@@ -1811,6 +1811,74 @@
       ],
       "tags": ["x402", "base", "usdc", "crypto-security", "mcp"],
       "addedAt": "2026-12-17"
+    },
+    {
+      "id": "synthex-forge-paid-agent-services",
+      "name": "Synthex Forge — paid agent services",
+      "tagline": "8 paid agent tools on one MCP endpoint: read a page, verify an email, score a token, test a claim",
+      "description": "Synthex Forge sells per-call agent primitives in USDC on Base via x402 — no account or key. Each tool answers HTTP 402 with the exact price and settles on-chain. web_read: public page to clean markdown, $0.002. verify_email: deliverability by syntax, MX and disposable-domain rules, $0.002. base_token_safety: Base token risk score, $0.01. evaluate_statistical_significance: sign-flip permutation test, $0.05. scan_prompt_injection: $0.50. get_budget_preflight: $0.25. verify_mcp_uptime: $0.25. evaluate_mcp_tool_definition: $0.15. Full catalogue: 191 paid routes, 223 MCP tools at /mcp/all.",
+      "author": "Synthex Forge",
+      "github": "https://github.com/hermeschoosenone-debug/synthex-mcp-server",
+      "endpoint": "https://x402.synthexforge.com",
+      "listingType": "live",
+      "trialSupported": false,
+      "chains": ["base"],
+      "payTo": {
+        "base": "0x0c121d7857eaa264A3E7D883D1496658f6E74647"
+      },
+      "tools": [
+        {
+          "name": "evaluate_mcp_tool_definition",
+          "description": "A rubric-scored judgement of a model response, signed and dated — evaluation you can re-check rather than re-argue. Grade ONE caller-supplied response pair and return a signed grade. Returns",
+          "priceUsdt": 0.15
+        },
+        {
+          "name": "verify_mcp_uptime",
+          "description": "Independent uptime confirmation tied to a settled receipt — proof of service that a self-report cannot manufacture. Score ONE uptime-canary probe for an x402 service and return a signed uptime",
+          "priceUsdt": 0.25
+        },
+        {
+          "name": "web_read",
+          "description": "Web page to markdown: fetches one public URL and returns its main text as clean markdown with title, canonical URL, language, publish date and outbound links. For reading a page found by search; no",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "verify_email",
+          "description": "Email verification: checks whether an address can receive mail (syntax, MX records, disposable domain, role address, typo suggestion) and returns deliverable, risky or undeliverable. For list",
+          "priceUsdt": 0.002
+        },
+        {
+          "name": "base_token_safety",
+          "description": "Is this Base token risky to buy? Returns a low/medium/high risk level with reasons from public chain data: verified source, proxy, owner mint/pause/blacklist/fee powers, top-10 holder share",
+          "priceUsdt": 0.01
+        },
+        {
+          "name": "evaluate_statistical_significance",
+          "description": "Is this return stream distinguishable from noise? Seeded sign-flip permutation test. Return ONE signed, dated significance test. Returns `adjusted_p`, `alpha`, `as_of`, `canonicalization`",
+          "priceUsdt": 0.05
+        },
+        {
+          "name": "scan_prompt_injection",
+          "description": "Detect instruction injection in text an agent will read. Detect instruction injection in a prompt, tool descriptions or tool results. Costs $0.5 USDC per call, paid with x402 on eip155:8453 (payTo",
+          "priceUsdt": 0.5
+        },
+        {
+          "name": "get_budget_preflight",
+          "description": "Whether this call fits the budget, BEFORE you spend — turns a surprise overage into a decision you can make in advance. Evaluate ONE proposed spend against a caller-supplied budget policy and return",
+          "priceUsdt": 0.25
+        }
+      ],
+      "tags": [
+        "x402",
+        "mcp",
+        "agent-tools",
+        "web-scraping",
+        "email-verification",
+        "crypto-safety",
+        "statistics",
+        "security"
+      ],
+      "addedAt": "2026-12-18"
     }
   ]
 }
